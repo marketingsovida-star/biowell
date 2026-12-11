@@ -13,7 +13,7 @@ const DIFERENCIAIS: [LucideIcon, string, string][] = [
   [Leaf, "Oito ativos selecionados", "Do colágeno tipo II às vitaminas C, D3 e K2."],
   [FlaskConical, "Rigor técnico", "Fabricado sob responsabilidade farmacêutica."],
   [ShieldCheck, "Notificado na Anvisa", "Produzido no Brasil, dentro das normas."],
-  [Headset, "Atendimento próximo", "Suporte ágil e humano pelo WhatsApp."],
+  [Headset, "Atendimento próximo", "Suporte ágil e humano, do pedido à entrega."],
 ];
 
 function Hero({ refHero }: { refHero: React.RefObject<HTMLElement | null> }) {

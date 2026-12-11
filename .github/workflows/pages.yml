@@ -23,6 +23,7 @@ jobs:
       - run: npx vite build --base=/biowell/
       - run: |
           cp dist/index.html dist/404.html
+          mkdir -p dist/sac && cp dist/index.html dist/sac/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }

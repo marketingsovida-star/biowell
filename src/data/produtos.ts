@@ -5,8 +5,6 @@ export const BASE_URL = "https://marketingsovida-star.github.io/biowell";
 // Enquanto true, o site pede para não aparecer no Google. Trocar para false no lançamento (e tirar o robots do index.html).
 export const EM_APROVACAO: boolean = true;
 export const asset = (p: string) => `${import.meta.env.BASE_URL.replace(/\/$/, "")}${p}`;
-// SAC do rótulo: WhatsApp (51) 9 9726-4646.
-export const WHATSAPP = "https://wa.me/5551997264646";
 
 export type Item = { nome: string; qtd: string; nota?: string };
 

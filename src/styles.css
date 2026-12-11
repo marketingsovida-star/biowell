@@ -16,7 +16,7 @@
   --font-weight-bold: 700;
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; color-scheme: dark; }
 body { background: var(--color-gelo); color: var(--color-prof); font-family: var(--font-sans); overflow-x: clip; -webkit-font-smoothing: antialiased; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid #c6a16b; outline-offset: 3px; }

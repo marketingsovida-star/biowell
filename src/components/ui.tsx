@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Headset, HeartPulse, Leaf, Menu, Plus, ShieldCheck, X, type LucideIcon } from "lucide-react";
-import { FAQ, WHATSAPP, asset } from "@/data/produtos";
+import { FAQ, asset } from "@/data/produtos";
 
 const NAV = [
   ["/#produto", "O produto"],
@@ -29,10 +29,9 @@ export function Header({ home = false, visivel = true }: { home?: boolean; visiv
       </div>
       {aberto && (
         <nav className="flex flex-col border-t border-white/10 px-5 py-2 lg:hidden">
-          {[...NAV, ["/#comprar", "Comprar"] as const].map(([to, t]) => (
-            <Link key={to} to={to} onClick={() => setAberto(false)} className="border-b border-white/10 py-3 font-semibold">{t}</Link>
+          {[...NAV, ["/#comprar", "Comprar"] as const, ["/sac", "Atendimento"] as const].map(([to, t]) => (
+            <Link key={to} to={to} onClick={() => setAberto(false)} className="border-b border-white/10 py-3 font-semibold last:border-0">{t}</Link>
           ))}
-          <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="py-3 font-semibold">Atendimento</a>
         </nav>
       )}
     </header>
@@ -85,7 +84,7 @@ export function Faq() {
             );
           })}
         </div>
-        <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="mx-auto mt-5 flex min-h-11 w-full items-center justify-center gap-2 rounded-md border border-vivo/50 px-5 py-2 font-semibold text-ciano transition-colors hover:border-vivo hover:text-vivo sm:w-fit"><Headset className="size-4.5 shrink-0" aria-hidden /> Ainda tem dúvidas? Fale com a nossa equipe no WhatsApp</a>
+        <Link to="/sac" className="mx-auto mt-5 flex min-h-11 w-full items-center justify-center gap-2 rounded-md border border-vivo/50 px-5 py-2 font-semibold text-ciano transition-colors hover:border-vivo hover:text-vivo sm:w-fit"><Headset className="size-4.5 shrink-0" aria-hidden /> Ainda tem dúvidas? Fale com a nossa equipe</Link>
       </div>
     </section>
   );
@@ -99,7 +98,7 @@ export function Footer() {
         <div className="flex flex-col items-center text-center">
           <Link to="/" aria-label="Biowell, início"><img src={asset("/brand/logo-metalica.webp")} alt="Biowell" width={900} height={770} className="h-24 w-auto sm:h-28" /></Link>
           <p className="mt-2 text-xs font-semibold uppercase leading-relaxed text-white/90">Não exceder a recomendação diária de consumo indicada na embalagem. Este produto não é um medicamento.</p>
-          <p className="mt-2 text-xs leading-relaxed text-white/70">Comercializado por Sovida Ltda · CNPJ 03.002.672/0005-58 · Rua Caju, 22, Petrópolis, Porto Alegre/RS · <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ciano">SAC: WhatsApp (51) 9 9726-4646</a></p>
+          <p className="mt-2 text-xs leading-relaxed text-white/70">Comercializado por Sovida Ltda · CNPJ 03.002.672/0005-58 · Rua Caju, 22, Petrópolis, Porto Alegre/RS · <Link to="/sac" className="underline underline-offset-2 hover:text-ciano">Atendimento (SAC)</Link></p>
         </div>
         <div className="mt-5 flex flex-col items-center justify-between gap-2 border-t border-white/20 pt-4 text-center text-xs text-white/80 sm:flex-row">
           <p>© {new Date().getFullYear()} Biowell. Todos os direitos reservados.</p>

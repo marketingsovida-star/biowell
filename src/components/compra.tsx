@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { ChevronDown, CreditCard, Headset, HeartHandshake, Info, Leaf, Pill, ShieldCheck, Truck } from "lucide-react";
 import { Grupo } from "@/components/embalagem";
-import { PRODUTO, WHATSAPP, type Opcao } from "@/data/produtos";
+import { Link } from "react-router-dom";
+import { PRODUTO, type Opcao } from "@/data/produtos";
 
 const ABAS = [
   { label: "Garantia", icon: HeartHandshake, texto: "Você tem 7 dias de garantia após receber o pedido. Se tiver qualquer questão com a sua compra, fale com o nosso atendimento e nós resolveremos, sem burocracia." },
@@ -73,7 +74,7 @@ export function Compra() {
             {([[ShieldCheck, "Compra segura"], [Truck, "Entrega para todo o Brasil"]] as const).map(([I, t]) => (
               <li key={t} className="flex items-center gap-1.5"><I className="size-4 text-vivo" aria-hidden />{t}</li>
             ))}
-            <li><a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 underline-offset-2 hover:underline"><Headset className="size-4 text-vivo" aria-hidden />Suporte rápido</a></li>
+            <li><Link to="/sac" className="flex items-center gap-1.5 underline-offset-2 hover:underline"><Headset className="size-4 text-vivo" aria-hidden />Suporte rápido</Link></li>
           </ul>
           <div className="mt-auto pt-5">
             <div className="flex flex-wrap gap-2" role="tablist" aria-label="Informações da compra">
