@@ -4,19 +4,18 @@ import { Activity, Atom, Bone, ChevronLeft, ChevronRight, Citrus, Droplets, Laye
 import { Embalagem } from "@/components/embalagem";
 import { Reveal } from "@/components/reveal";
 import { PRODUTO } from "@/data/produtos";
-import { Citacao } from "@/components/citacao";
 
-type Ativo = [LucideIcon, string, string, string, number[]];
+type Ativo = [LucideIcon, string, string, string];
 
 const ATIVOS: Ativo[] = [
-  [Layers, "Colágeno tipo II", "Forma não desnaturada, estudada por seu mecanismo proposto de tolerância oral.", "1,6 mg", [1, 2]],
-  [Droplets, "Ácido hialurônico", "Componente natural do líquido sinovial, estudado também por suplementação oral.", "50 mg", [3]],
-  [Activity, "MSM", "Metilsulfonilmetano: fonte de enxofre orgânico, presente na composição do Bem Movere.", "100 mg", []],
-  [Leaf, "Curcumina", "Composto da Curcuma longa investigado em estudos de dor e função articular.", "130 mg", [4]],
-  [Bone, "Vitamina K2", "Na forma MK-7. A vitamina K auxilia na manutenção dos ossos.", "120 µg · 100% VD", [6]],
-  [SunMedium, "Vitamina D3", "Auxilia na absorção de cálcio e fósforo e no funcionamento muscular.", "2.000 UI · 50 µg", [6]],
-  [Atom, "Magnésio", "Auxilia na formação de ossos e dentes e no funcionamento muscular.", "63 mg · 15% VD", [6]],
-  [Citrus, "Vitamina C", "Auxilia na formação do colágeno, proteína da matriz de tecidos como ossos e cartilagem.", "100 mg · 100% VD", [6]],
+  [Layers, "Colágeno tipo II", "Não desnaturado. Auxilia na manutenção da função articular.", "1,6 mg"],
+  [Droplets, "Ácido hialurônico", "Componente natural do líquido das articulações.", "50 mg"],
+  [Activity, "MSM", "Fonte de enxofre orgânico.", "100 mg"],
+  [Leaf, "Curcumina", "Extraída dos rizomas da Curcuma longa.", "130 mg"],
+  [Bone, "Vitamina K2", "Auxilia na manutenção dos ossos.", "120 µg"],
+  [SunMedium, "Vitamina D3", "Auxilia na absorção de cálcio e fósforo.", "2.000 UI"],
+  [Atom, "Magnésio", "Auxilia no funcionamento muscular.", "63 mg"],
+  [Citrus, "Vitamina C", "Auxilia na formação do colágeno.", "100 mg"],
 ];
 
 /** Apresentação do produto: texto, embalagem e carrossel de ativos (estrutura da Viva One / Duet). */
@@ -31,7 +30,7 @@ export function ProdutoAtivos({ rotulo, titulo, descricao }: { rotulo: string; t
 
   const seta = (d: 1 | -1) => (
     <button aria-label={d === 1 ? "Próximos ativos" : "Ativos anteriores"} disabled={fim === (d === 1 ? "fim" : "ini")} onClick={() => mover(d)}
-      className={`hidden size-12 shrink-0 place-items-center rounded-full text-white shadow-md transition-opacity disabled:opacity-35 sm:grid bg-vivo`}>
+      className={`hidden size-12 shrink-0 place-items-center rounded-full border border-ciano/60 text-ciano transition-opacity disabled:opacity-30 sm:grid`}>
       {d === 1 ? <ChevronRight /> : <ChevronLeft />}
     </button>
   );
@@ -41,13 +40,13 @@ export function ProdutoAtivos({ rotulo, titulo, descricao }: { rotulo: string; t
       <div className="mx-auto w-full max-w-[80rem]">
         <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,42rem)_auto] lg:justify-center lg:gap-16">
           <Reveal className="text-center lg:text-left">
-            <p className={`font-semibold text-vivo`}>{rotulo}</p>
-            <h2 id={`t-produto`} className="mt-2 text-balance text-[2.2rem] font-bold leading-[1.08] tracking-tight sm:text-5xl">{titulo}</h2>
-            <p className="mx-auto mt-4 max-w-[36em] text-lg leading-relaxed lg:mx-0">{descricao}</p>
+            <p className="eyebrow">{rotulo}</p>
+            <h2 id={`t-produto`} className="mt-3 text-balance">{titulo}</h2>
+            <p className="mx-auto mt-5 max-w-[32em] text-lg leading-relaxed text-suave lg:mx-0">{descricao}</p>
             <Link to="/#comprar" className={`brilho mt-6 flex h-14 items-center justify-center rounded-md text-lg font-semibold cta`}>Comprar agora</Link>
           </Reveal>
           <Reveal className="order-first flex justify-center lg:order-none">
-            <Embalagem className={`h-64 w-auto drop-shadow-xl transition-transform duration-300 hover:scale-[1.04] sm:h-80 lg:h-[min(23rem,42svh)] -rotate-6`} />
+            <div className="halo my-6 lg:mx-16"><Embalagem className="h-64 w-auto drop-shadow-2xl transition-transform duration-300 hover:scale-[1.04] sm:h-80 lg:h-[min(23rem,42svh)]" /></div>
           </Reveal>
         </div>
         <Reveal className="mt-8 flex items-center gap-5">
@@ -58,19 +57,18 @@ export function ProdutoAtivos({ rotulo, titulo, descricao }: { rotulo: string; t
               setFim(t.scrollLeft < 8 ? "ini" : t.scrollLeft + t.clientWidth > t.scrollWidth - 8 ? "fim" : "meio");
             }}
             className="flex min-w-0 flex-1 snap-x snap-mandatory gap-5 overflow-x-auto pb-1 [scrollbar-width:none] sm:gap-6">
-            {ATIVOS.map(([I, nome, texto, dose, fontes]) => (
-              <li key={nome} className="flex shrink-0 basis-[88%] snap-start flex-col items-center rounded-xl border border-prof/15 bg-white/85 px-4 py-5 text-center sm:basis-[calc((100%-1.5rem)/2)] lg:basis-[calc((100%-4.5rem)/4)]">
-                <I className="size-7 stroke-[1.6] text-vivo" aria-hidden />
-                <p className="mt-3 text-xl font-bold leading-tight">{nome}</p>
-                <p className="mt-2 text-base font-semibold text-vivo">{dose}</p>
-                <p className="mt-2 text-base leading-relaxed text-prof/85">{texto}</p>
-                {fontes.length > 0 && <p className="mt-auto pt-3 text-base text-suave">Fontes<Citacao fontes={fontes} /></p>}
+            {ATIVOS.map(([I, nome, texto, dose]) => (
+              <li key={nome} className="flex shrink-0 basis-[88%] snap-start joia flex-col items-center rounded-xl px-4 py-6 text-center sm:basis-[calc((100%-1.5rem)/2)] lg:basis-[calc((100%-4.5rem)/4)]">
+                <span className="medalha"><I className="size-5 stroke-[1.5]" aria-hidden /></span>
+                <p className="mt-3 font-serif text-2xl font-semibold leading-tight">{nome}</p>
+                <p className="foil mt-1 text-lg font-bold tracking-wide">{dose}</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-suave">{texto}</p>
               </li>
             ))}
           </ul>
           {seta(1)}
         </Reveal>
-        <p className="mx-auto mt-3 max-w-3xl text-center text-base leading-relaxed text-suave">Quantidades por 2 cápsulas. VD: valor diário de referência. Os números levam às fontes.</p>
+        <p className="mx-auto mt-3 max-w-3xl text-center text-base leading-relaxed text-suave">Quantidades por porção de 2 cápsulas.</p>
       </div>
     </section>
   );

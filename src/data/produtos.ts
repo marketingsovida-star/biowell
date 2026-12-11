@@ -68,11 +68,8 @@ export const PRODUTO: Produto = {
 
 export const FAQ: [string, string][] = [
   ["Para que serve?", "É um suplemento alimentar que reúne oito ativos ligados ao cuidado com ossos, cartilagens, articulações e músculos, em uma única fórmula."],
-  ["Quais evidências científicas estão disponíveis?", "Esta página reúne um ensaio clínico de colágeno tipo II não desnaturado, uma revisão sobre esse ingrediente, uma revisão sistemática de ácido hialurônico e uma meta-análise com estudos de curcumina, além de fontes regulatórias e de segurança. Você pode consultar os resultados e os links originais na seção de evidências e na bibliografia desta página."],
-  ["Os estudos foram feitos com o Bem Movere?", "Não. As pesquisas citadas avaliaram ingredientes e preparações específicas, com doses e populações próprias. Não há um ensaio clínico da fórmula final do Bem Movere. Por isso, os resultados publicados não devem ser interpretados como uma garantia de resultado do produto."],
-  ["O que significa colágeno tipo II não desnaturado?", "Significa que regiões da estrutura da proteína, chamadas epítopos, foram preservadas. A literatura descreve um mecanismo proposto de tolerância oral, associado à interação com células do sistema imune intestinal. A porção do Bem Movere declara 1,6 mg desse colágeno."],
   ["Como tomar?", "A recomendação do rótulo é de 2 cápsulas ao dia."],
   ["Quanto tempo dura um frasco?", "Cada frasco tem 60 cápsulas. Com 2 cápsulas ao dia, dura 30 dias."],
-  ["Quem não deve usar?", "Gestantes, lactantes, crianças, pessoas com doenças hepáticas, biliares ou úlceras gástricas. O uso é para adultos a partir de 19 anos. Pessoas com enfermidades ou que usam medicamentos devem consultar seu médico. A vitamina K2 pode interferir com anticoagulantes antagonistas da vitamina K, como a varfarina; essa interação está documentada na referência 5."],
+  ["Quem não deve usar?", "Gestantes, lactantes, crianças, pessoas com doenças hepáticas, biliares ou úlceras gástricas. O uso é para adultos a partir de 19 anos. Pessoas com enfermidades ou que usam medicamentos devem consultar seu médico. Quem usa anticoagulantes deve conversar com o médico antes, por causa da vitamina K2."],
   ["Substitui o acompanhamento médico?", "Não. A fórmula faz parte de uma rotina de cuidado e não substitui diagnóstico, consulta ou tratamento."],
 ];

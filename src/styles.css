@@ -3,13 +3,16 @@
 /* Biowell: preto, dourado e prata do MIV. Os nomes dos tokens vêm da base compartilhada. */
 @theme {
   --font-sans: "Manrope", system-ui, sans-serif;
-  --color-vivo: #86652a;   /* dourado profundo: textos e destaques sobre fundo claro */
-  --color-prof: #16191b;   /* preto da marca */
-  --color-ciano: #d9b87c;  /* dourado claro: destaques sobre fundo escuro */
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --color-vivo: #d2ae6e;    /* dourado: destaques */
+  --color-ciano: #e7c995;   /* dourado claro */
+  --color-prof: #efe9dc;    /* texto marfim */
   --color-prata: #b8bdc0;
-  --color-gelo: #f5f4f0;
-  --color-bruma: #ebe7dc;
-  --color-suave: #595d60;
+  --color-tinta: #0b0c0d;   /* preto profundo */
+  --color-gelo: #0d0f10;    /* fundo */
+  --color-painel: #15181a;  /* cartões */
+  --color-bruma: #1f2224;
+  --color-suave: #aeaaa0;
   --font-weight-bold: 700;
 }
 
@@ -17,51 +20,124 @@ html { scroll-behavior: smooth; }
 body { background: var(--color-gelo); color: var(--color-prof); font-family: var(--font-sans); overflow-x: clip; -webkit-font-smoothing: antialiased; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid #c6a16b; outline-offset: 3px; }
+::selection { background: #c6a16b; color: #0b0c0d; }
 
-/* Banner: a foto ocupa a tela inteira no desktop; no celular fica acima do texto. */
+/* ---------- tipografia ---------- */
+h1, h2 { font-family: var(--font-serif); font-weight: 600; letter-spacing: 0; }
+h1 { font-size: clamp(2.7rem, 4vw, 3.7rem); line-height: 1.02; }
+h2 { font-size: clamp(2.2rem, 3.6vw, 3.3rem); line-height: 1.06; }
+/* dourado metálico nos destaques dos títulos */
+h1 .text-ciano, h2 .text-vivo, h2 .text-ciano, h2.text-vivo, .foil {
+  background: linear-gradient(100deg, #a8834a 0%, #f3dfb1 38%, #c6a16b 62%, #8f6d38 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+h1 .text-ciano, h2 .text-vivo, h2 .text-ciano { font-style: italic; padding-right: .08em; }
+/* ornamento sob os títulos: fio, losango, fio */
+h2::after {
+  content: ""; display: block; width: 168px; height: 11px; margin: .5em auto 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='11'%3E%3Cpath d='M0 5.5h70M98 5.5h70' stroke='%23c6a16b' stroke-width='1'/%3E%3Cpath d='M84 .8l4.7 4.7L84 10.2 79.3 5.5z' fill='none' stroke='%23e7c995'/%3E%3Ccircle cx='74' cy='5.5' r='1.2' fill='%23c6a16b'/%3E%3Ccircle cx='94' cy='5.5' r='1.2' fill='%23c6a16b'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+#comprar h2::after { display: none; }
+@media (min-width: 1024px) { #produto h2::after { margin-left: 0; } }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: .9em;
+  font-size: .78rem; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: var(--color-vivo);
+}
+.eyebrow::before, .eyebrow::after { content: ""; width: 2.2rem; height: 1px; background: linear-gradient(90deg, transparent, #c6a16b); }
+.eyebrow::after { transform: scaleX(-1); }
+
+/* ---------- banner ---------- */
 .hero { background: #08090a; }
-.hero-scene { position: relative; aspect-ratio: 1; overflow: hidden; }
-.hero-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 78% center; }
-.hero-legibility { display: none; }
+.hero::before { /* planos diagonais do rótulo */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(118deg, transparent 0 17.9%, #c6a16b38 18% 18.08%, transparent 18.2%),
+    linear-gradient(118deg, transparent 0 21.4%, #b8bdc01f 21.5% 21.56%, transparent 21.7%),
+    radial-gradient(ellipse 50% 60% at 12% 55%, #c6a16b14, transparent 70%);
+}
+.hero-scene { position: relative; aspect-ratio: 16 / 12; overflow: hidden; }
+.hero-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 80% center; }
 @media (min-width: 640px) { .hero-scene { aspect-ratio: 16 / 9; } }
 @media (min-width: 1024px) {
-  .hero-scene { position: absolute; inset: 0 0 3.5rem; aspect-ratio: auto; }
-  .hero-photo { position: absolute; inset: 0; object-position: right center; }
-  .hero-legibility {
-    display: block; position: absolute; inset: 0 0 3.5rem; pointer-events: none;
-    background: linear-gradient(90deg, #08090ae6 0%, #08090ab3 32%, #08090a40 50%, transparent 62%);
+  /* a foto fica menor, encostada à direita e à base, e se dissolve no preto */
+  .hero-scene {
+    position: absolute; inset: auto 0 3.5rem auto; width: min(70%, calc((100svh - 3.5rem) * 1.6)); aspect-ratio: 16 / 9;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 30%), linear-gradient(180deg, transparent 0, #000 24%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 30%), linear-gradient(180deg, transparent 0, #000 24%);
+    -webkit-mask-composite: source-in; mask-composite: intersect;
   }
+  .hero-photo { object-position: center; }
 }
 
 /* botão principal dourado */
-.cta { background: linear-gradient(100deg, #b08a4c 0%, #e7c995 50%, #b58e53 100%); color: #16191b; }
+.cta {
+  background: linear-gradient(100deg, #a8834a 0%, #f0d9a8 48%, #b58e53 100%); color: #0b0c0d;
+  box-shadow: inset 0 1px 0 #ffffff66, inset 0 -1px 0 #0000002e, 0 12px 30px -16px #c6a16b;
+  letter-spacing: .04em;
+}
 
-/* fundos */
+/* ---------- fundos ---------- */
 .campo-azul {
   background:
-    radial-gradient(ellipse 42% 180% at 87% 115%, #c6a16b33, transparent 72%),
-    linear-gradient(103deg, #0b0d0e 0%, #16191b 45%, #24272a 100%);
+    radial-gradient(ellipse 42% 180% at 87% 115%, #c6a16b2e, transparent 72%),
+    linear-gradient(103deg, #08090a 0%, #131617 45%, #1d2022 100%);
 }
 .produto-campo {
   background:
-    radial-gradient(ellipse 60% 85% at 5% 8%, #ffffffd9, transparent 70%),
-    radial-gradient(ellipse 55% 85% at 88% 20%, #c6a16b40, transparent 70%),
-    linear-gradient(120deg, #f8f7f3 0%, #efece3 52%, #e6dfcf 100%);
+    linear-gradient(62deg, transparent 0 71.9%, #c6a16b33 72% 72.07%, transparent 72.2%),
+    linear-gradient(62deg, transparent 0 75.4%, #b8bdc01c 75.5% 75.56%, transparent 75.7%),
+    radial-gradient(ellipse 45% 70% at 78% 30%, #c6a16b24, transparent 70%),
+    linear-gradient(120deg, #0b0c0d 0%, #121415 55%, #191b1c 100%);
 }
-.produto-divisor { height: 10px; background: linear-gradient(100deg, #99733d, #e7c995 50%, #b58e53); }
-@media (min-width: 640px) { .produto-divisor { height: 12px; } }
+.produto-divisor { height: 1px; background: linear-gradient(90deg, transparent, #c6a16b 20%, #f3dfb1 50%, #c6a16b 80%, transparent); }
 .campo-claro {
   background:
-    radial-gradient(ellipse 55% 30rem at 100% 14%, #ebe3d0, transparent),
-    radial-gradient(ellipse 50% 34rem at 0 38%, #e9e7e1, transparent),
-    radial-gradient(ellipse 55% 34rem at 100% 68%, #ece4d2, transparent),
-    #f5f4f0;
+    linear-gradient(118deg, transparent 0 11.9%, #c6a16b26 12% 12.06%, transparent 12.2%),
+    radial-gradient(ellipse 55% 30rem at 100% 14%, #c6a16b1a, transparent),
+    radial-gradient(ellipse 50% 34rem at 0 42%, #b8bdc012, transparent),
+    radial-gradient(ellipse 55% 34rem at 100% 78%, #c6a16b17, transparent),
+    #0d0f10;
 }
+
+/* ---------- cartão joia: fio dourado, brilho interno e cantos da moldura da logo ---------- */
+.joia {
+  position: relative;
+  background: linear-gradient(160deg, #1b1e20 0%, #121415 60%, #0e1011 100%);
+  border: 1px solid #c6a16b47; color: var(--color-prof);
+  box-shadow: inset 0 1px 0 #ffffff12, 0 24px 48px -30px #000;
+}
+.joia::before, .joia::after {
+  content: ""; position: absolute; width: 18px; height: 18px; pointer-events: none; border: 1px solid #e7c995; opacity: .85;
+}
+.joia::before { top: 7px; left: 7px; border-right: 0; border-bottom: 0; }
+.joia::after { bottom: 7px; right: 7px; border-left: 0; border-top: 0; }
+li.joia { transition: transform .3s, border-color .3s, box-shadow .3s; }
+li.joia:hover { border-color: #e7c995b3; box-shadow: inset 0 1px 0 #ffffff1f, 0 24px 48px -26px #c6a16b66; }
+
+/* medalhão dos ícones */
+.medalha {
+  display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 999px; color: #e7c995;
+  background: radial-gradient(circle at 30% 25%, #2b2e30, #0e1011); border: 1px solid #c6a16b80;
+  box-shadow: 0 0 0 4px #c6a16b14, inset 0 1px 0 #ffffff1f;
+}
+
+/* halo e palco do frasco */
+.halo { position: relative; display: grid; place-items: center; }
+.halo::before {
+  content: ""; position: absolute; height: 108%; aspect-ratio: 1; border-radius: 999px;
+  background: radial-gradient(closest-side, #f0d9a8cc 0%, #c6a16b99 34%, #8f6d3833 62%, transparent 74%);
+}
+.halo::after {
+  content: ""; position: absolute; height: 120%; aspect-ratio: 1; border-radius: 999px;
+  border: 1px solid #c6a16b59; box-shadow: 0 0 0 14px #c6a16b0d, 0 0 0 15px #c6a16b26;
+}
+.halo > * { position: relative; z-index: 1; }
+.palco { background: radial-gradient(circle at 50% 62%, #f3dfb1 0%, #c6a16b 30%, #6f552c 58%, #1a1813 84%, #111314 100%); }
 
 /* botão com brilho (padrão Duet / Viva One) */
 .brilho { position: relative; overflow: hidden; isolation: isolate; transition: transform .22s ease-out, background-color .22s, box-shadow .22s; }
-.brilho:hover { transform: scale(1.02); box-shadow: 0 10px 24px -14px rgb(22 25 27 / .7); }
-.brilho::after { content: ""; position: absolute; top: -45%; left: -38%; width: 20%; height: 190%; pointer-events: none; background: linear-gradient(90deg, transparent, rgb(255 255 255 / .45), transparent); transform: skewX(-18deg); opacity: 0; }
+.brilho:hover { transform: scale(1.02); }
+.brilho::after { content: ""; position: absolute; top: -45%; left: -38%; width: 20%; height: 190%; pointer-events: none; background: linear-gradient(90deg, transparent, rgb(255 255 255 / .5), transparent); transform: skewX(-18deg); opacity: 0; }
 .brilho:hover::after { opacity: 1; animation: brilho 2.6s infinite; }
 @keyframes brilho { to { left: 138%; } }
 
@@ -75,14 +151,14 @@ button { cursor: pointer; }
 
 /* joelho */
 .zona { cursor: pointer; transition: fill .45s, stroke .45s; }
-.z-pele { fill: #ebe7dc; }
-.z-musculo { fill: #ddd6c6; }
-.z-liquido { fill: #d3d6d7; }
-.z-osso { fill: #fff; stroke: #cfc7b4; stroke-width: 2; }
+.z-pele { fill: #17191b; }
+.z-musculo { fill: #222527; }
+.z-liquido { fill: #33373a; }
+.z-osso { fill: #e9e4d6; stroke: #8f999f; stroke-width: 2; }
 .z-cart { fill: none; stroke: #b8bdc0; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
-.on.z-musculo { fill: #d9b87c; }
-.on.z-liquido, .on.z-osso { fill: #b08a4c; stroke: #b08a4c; }
-.on.z-cart { stroke: #b08a4c; }
+.on.z-musculo { fill: #6f552c; }
+.on.z-liquido, .on.z-osso { fill: #d2ae6e; stroke: #d2ae6e; }
+.on.z-cart { stroke: #e7c995; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
