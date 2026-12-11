@@ -1,7 +1,7 @@
 /* ---------- Biowell: produto, marca e contato ---------- */
 
-// Endereço público (GitHub Pages). Trocar quando houver domínio próprio.
-export const BASE_URL = "https://marketingsovida-star.github.io/biowell";
+// Domínio oficial da Biowell.
+export const BASE_URL = "https://usebiowell.com.br";
 // Enquanto true, o site pede para não aparecer no Google. Trocar para false no lançamento (e tirar o robots do index.html).
 export const EM_APROVACAO: boolean = true;
 export const asset = (p: string) => `${import.meta.env.BASE_URL.replace(/\/$/, "")}${p}`;

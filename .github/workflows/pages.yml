@@ -19,8 +19,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      # Sem domínio próprio por enquanto: base no caminho do repositório.
-      - run: npx vite build --base=/biowell/
+      # Domínio próprio (usebiowell.com.br): base na raiz.
+      - run: npx vite build --base=/
       - run: |
           cp dist/index.html dist/404.html
           mkdir -p dist/sac && cp dist/index.html dist/sac/index.html
