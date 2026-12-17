@@ -93,7 +93,12 @@ export function HomePage() {
           <h1>{c.inicio[1].split(". ")[0]}. <em>{c.inicio[1].split(". ")[1]}</em></h1>
           <p>{c.inicio[2]}</p><Action/><p className="note">{c.inicio[3]}</p>
         </div>
-        <figure><Photo name="brincar" alt="Avó e neto brincando com blocos no tapete da sala"/><img className="little" src={bottle} alt="Bem Movere"/></figure>
+        <figure>
+          <picture>
+            <source media="(max-width: 760px)" srcSet={asset("/photos/brincar-celular.webp")}/>
+            <Photo name="brincar" alt="Avó e neto brincando com blocos no tapete da sala, com o Bem Movere na mesa ao lado"/>
+          </picture>
+        </figure>
       </section>
       <section className="paper"><div className="wrap centered">
         <h2>{c.cenas[0]}</h2>
@@ -133,8 +138,8 @@ export function HomePage() {
         </details>
       </section>
       <section className="paper"><div className="wrap centered"><h2>{c.uso[0]}</h2>
-        <ol className="three steps">{["cafe","agua","flores"].map((name,i)=><li key={name}>
-          <figure><Photo name={name}/>{!i && <img className="little" src={bottle} alt="Bem Movere"/>}</figure>
+        <ol className="three steps">{["cafe","agua","saida"].map((name,i)=><li key={name}>
+          <figure><Photo name={name} alt={i === 0 ? "Bem Movere e um copo de água na mesa do café" : ""}/></figure>
           <div><b>0{i+1}</b>{c.uso[i+1]}</div>
         </li>)}</ol><p>{c.uso[4]}</p>
       </div></section>
