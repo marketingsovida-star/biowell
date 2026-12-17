@@ -23,6 +23,7 @@ jobs:
       - run: npx vite build --base=/
       - run: |
           cp dist/index.html dist/404.html
+          mkdir -p dist/movimento && cp dist/index.html dist/movimento/index.html
           mkdir -p dist/sac && cp dist/index.html dist/sac/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
