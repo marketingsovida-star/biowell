@@ -8,12 +8,12 @@ export const asset = (p: string) => `${import.meta.env.BASE_URL.replace(/\/$/, "
 
 export type Item = { nome: string; qtd: string; nota?: string };
 
-/** Preço e link vazios = "Em breve". */
+/** Preço e link vazios = "Quero ser avisado". */
 export type Opcao = { qtd: 1 | 3 | 5; label: string; preco?: string; parcela?: string; economia?: string; selo?: string; link?: string };
 const opcoes = (um: string, varios: string): Opcao[] => [
   { qtd: 1, label: "1 " + um },
-  { qtd: 3, label: "3 " + varios, selo: "Mais vendido" },
-  { qtd: 5, label: "5 " + varios, selo: "Melhor escolha" },
+  { qtd: 3, label: "3 " + varios, selo: "90 dias de cuidado" },
+  { qtd: 5, label: "5 " + varios },
 ];
 
 export type Produto = {
@@ -65,9 +65,44 @@ export const PRODUTO: Produto = {
 };
 
 export const FAQ: [string, string][] = [
-  ["Para que serve?", "É um suplemento alimentar que reúne oito ativos ligados ao cuidado com ossos, cartilagens, articulações e músculos, em uma única fórmula."],
-  ["Como tomar?", "A recomendação do rótulo é de 2 cápsulas ao dia."],
-  ["Quanto tempo dura um frasco?", "Cada frasco tem 60 cápsulas. Com 2 cápsulas ao dia, dura 30 dias."],
-  ["Quem não deve usar?", "Gestantes, lactantes, crianças, pessoas com doenças hepáticas, biliares ou úlceras gástricas. O uso é para adultos a partir de 19 anos. Pessoas com enfermidades ou que usam medicamentos devem consultar seu médico. Quem usa anticoagulantes deve conversar com o médico antes, por causa da vitamina K2."],
-  ["Substitui o acompanhamento médico?", "Não. A fórmula faz parte de uma rotina de cuidado e não substitui diagnóstico, consulta ou tratamento."],
+  [
+    "Pra que serve o Bem Movere?",
+    "É um suplemento alimentar pro cuidado diário com articulações, ossos e músculos."
+  ],
+  [
+    "Ele tira a dor?",
+    "Não podemos prometer isso. O Bem Movere não é remédio e não trata dor nem doença. Se você sente dor, procure um médico pra descobrir a causa."
+  ],
+  [
+    "Em quanto tempo eu vou sentir diferença?",
+    "Cada pessoa responde de um jeito, por isso não damos prazo. O que ajuda é manter a rotina: duas cápsulas por dia, movimento e boa alimentação."
+  ],
+  [
+    "Como eu tomo?",
+    "Duas cápsulas por dia, com água."
+  ],
+  [
+    "Quanto tempo dura um frasco?",
+    "30 dias."
+  ],
+  [
+    "Posso tomar junto com os meus remédios?",
+    "Converse antes com o seu médico e leve o rótulo. Quem usa anticoagulante precisa de atenção especial, por causa da vitamina K2."
+  ],
+  [
+    "Quem não pode tomar?",
+    "Gestantes, mulheres que amamentam, menores de 19 anos e pessoas com doença no fígado, na vesícula ou úlcera no estômago."
+  ],
+  [
+    "Tem glúten? E alergia?",
+    "Não contém glúten. Pode conter derivados de soja, peixe, crustáceos (caranguejo), amendoim, amêndoa, avelã, castanha de caju, castanha-do-brasil, macadâmias, nozes, pistache e castanhas. O colágeno da fórmula vem do frango."
+  ],
+  [
+    "É aprovado pela Anvisa?",
+    "É um alimento notificado na Anvisa, com o número 25351137985202535, que também está no rótulo."
+  ],
+  [
+    "Como eu pago e quando chega?",
+    "As formas de pagamento, o frete e o prazo pro seu CEP aparecem antes de você finalizar a compra."
+  ]
 ];

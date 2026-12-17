@@ -1,102 +1,157 @@
-import { useEffect, useRef, useState } from "react";
-import { Eye, FlaskConical, HeartPulse, Headset, Leaf, ShieldCheck, type LucideIcon } from "lucide-react";
-import { ProdutoAtivos } from "@/components/ativos";
-import { Beneficios } from "@/components/beneficios";
-import { Compra } from "@/components/compra";
-import { Faixa, Faq, Footer, Header } from "@/components/ui";
-import { asset } from "@/data/produtos";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowDownRight, ArrowRight, BicepsFlexed, Bone, Check, Church, CircleAlert, Footprints, MapPin, Plus, ShieldCheck, Sofa, Sunrise, TrendingDown } from "lucide-react";
+import { Grupo } from "@/components/embalagem";
+import { Footer } from "@/components/ui";
+import { asset, PRODUTO, FAQ } from "@/data/produtos";
+import { copy as c } from "@/data/movere";
 import { useHead } from "@/lib/head";
+import "./movere.css";
 
-const DIFERENCIAIS: [LucideIcon, string, string][] = [
-  [Eye, "Fórmula transparente", "Cada ativo com a sua quantidade declarada."],
-  [HeartPulse, "Cuidado completo", "Ossos, cartilagens e músculos na mesma fórmula."],
-  [Leaf, "Oito ativos selecionados", "Do colágeno tipo II às vitaminas C, D3 e K2."],
-  [FlaskConical, "Rigor técnico", "Fabricado sob responsabilidade farmacêutica."],
-  [ShieldCheck, "Notificado na Anvisa", "Produzido no Brasil, dentro das normas."],
-  [Headset, "Atendimento próximo", "Suporte ágil e humano, do pedido à entrega."],
-];
+const actions = [Sofa, TrendingDown, Sunrise, Footprints, Church, MapPin];
+function Joint({size,strokeWidth=2}:{size:number;strokeWidth?:number}) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth={strokeWidth} aria-hidden>
+    <path d="M6 2l3 5c-2 4 1 6 4 4 4 0 5-4 1-6l-2-3M11 22l1-4c-3-2-2-4 1-4l4-1c3 0 3 3 1 5l-1 4M6 10l-2 2 2 3"/>
+  </svg>
+}
+const team = [Joint, Bone, BicepsFlexed];
+const reasons = ["amigas", "horta", "danca", "viagem", "flores"];
+const bottle = asset(PRODUTO.imagem!);
+const assurance = "Entrega pra todo o Brasil · Compra segura · 7 dias de garantia";
 
-function Hero({ refHero }: { refHero: React.RefObject<HTMLElement | null> }) {
-  const imagemBanner = asset("/photos/banner-bem-movere.webp");
-  return (
-    <section ref={refHero} id="topo" className="hero relative overflow-hidden text-white lg:min-h-svh">
-      <div className="hero-scene">
-        <img src={imagemBanner} alt="Frasco preto de Biowell Bem Movere sobre pedra escura, com faixas douradas ao fundo" fetchPriority="high" width={1672} height={941} className="hero-photo" />
-      </div>
-      <div className="hero-legibility" aria-hidden="true" />
-      <Faixa className="py-3 sm:py-4 lg:absolute lg:inset-x-0 lg:bottom-0" />
-      <div className="relative mx-auto flex max-w-7xl items-center px-5 py-9 lg:min-h-svh lg:px-8 lg:pb-24">
-        <div className="sobe mx-auto w-full max-w-[32rem] text-center lg:mx-0 lg:max-w-[min(35rem,46%)] lg:text-left">
-          <img src={asset("/brand/logo-metalica.webp")} alt="Biowell" width={900} height={770} className="mx-auto h-24 w-auto lg:mx-0 lg:h-28" />
-          <p className="mt-6"><span className="eyebrow">Suplemento alimentar em cápsulas</span></p>
-          <h1 className="mt-4 text-balance"><span className="lg:block">Cuidado articular para</span>{" "}<span className="text-ciano lg:block">seguir em movimento</span></h1>
-          <p className="mt-5 text-balance text-lg leading-relaxed text-white/85 xl:text-xl">Bem Movere: oito ativos selecionados para ossos e articulações, em duas cápsulas ao dia.</p>
-          <div className="mt-7 grid gap-2.5 lg:grid-cols-2 lg:gap-3">
-            <a href="#produto" className="brilho grid h-14 place-items-center rounded-md border border-ciano/60 text-lg font-semibold text-ciano">Conhecer o produto</a>
-            <a href="#comprar" className="brilho cta grid h-14 place-items-center rounded-md text-lg font-bold">Comprar agora</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+function Action() {
+  return <a className="bw-action" href="#comprar">Quero seguir em movimento <ArrowDownRight aria-hidden /></a>;
+}
+function Photo({name, alt = ""}: {name: string; alt?: string}) {
+  return <img className="bw-photo" loading={name === "brincar" ? "eager" : "lazy"} src={asset("/photos/" + name + ".webp")} alt={alt}/>;
+}
+function Scene({i}: {i:number}) {
+  const [marked, mark] = useState(false);
+  const Icon = actions[i];
+  return <button aria-pressed={marked} onClick={()=>mark(!marked)}>
+    <Icon aria-hidden/><span>{c.cenas[i+1]}</span><span className="tick">{marked && <Check size={18}/>}</span>
+  </button>;
+}
+function Bar() {
+  const [show, set] = useState(false);
+  useEffect(()=>{
+    const hero = document.getElementById("abertura")!;
+    const offer = document.getElementById("comprar")!;
+    const update = () => {
+      const rect = offer.getBoundingClientRect();
+      set(hero.getBoundingClientRect().bottom <= 0 && (rect.top >= innerHeight || rect.bottom <= 0));
+    };
+    update();
+    window.addEventListener("scroll",update,{passive:true});
+    window.addEventListener("resize",update);
+    return ()=>{window.removeEventListener("scroll",update);window.removeEventListener("resize",update)};
+  },[]);
+  return show ? <aside className="bw-bar">Bem Movere, duas cápsulas por dia<Action/></aside> : null;
 }
 
-function Diferenciais() {
-  return (
-    <section id="diferenciais" className="scroll-mt-14 px-5 pb-12 pt-12 text-white sm:px-8 sm:pb-14 sm:pt-14">
-      <div className="mx-auto max-w-[72rem]">
-        <p className="text-center"><span className="eyebrow">A assinatura Biowell</span></p>
-        <h2 className="mt-3 text-center">O cuidado que faz a <span className="text-ciano">diferença</span></h2>
-        <p className="mt-4 text-center text-suave">Mais clareza em cada escolha. Mais confiança em cada movimento.</p>
-        <ul className="mt-8 grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-          {DIFERENCIAIS.map(([I, t, d]) => (
-            <li key={t} className="joia flex flex-col items-center rounded-2xl px-6 py-7 text-center lg:hover:-translate-y-1">
-              <span className="medalha"><I className="size-5" strokeWidth={1.5} aria-hidden /></span>
-              <h3 className="mt-4 font-serif text-2xl font-semibold leading-snug">{t}</h3>
-              <p className="mt-1 text-[15px] leading-relaxed text-suave">{d}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
+// Preencher apenas com material autorizado pela marca e pelos participantes.
+function Stories({doctor, testimonials=[]}: {
+  doctor?: {photo:string; name:string; crm:string; bio:string};
+  testimonials?: {src:string; alt:string; video:boolean}[];
+}) {
+  return <>
+    {doctor && <section className="wrap duo"><img src={doctor.photo} alt={doctor.name}/><div>
+      <h2>{doctor.name}</h2><p>Médico · CRM {doctor.crm}</p><p>{doctor.bio}</p>
+    </div></section>}
+    {!!testimonials.length && <section className="wrap"><h2>Depoimentos</h2><div className="three">
+      {testimonials.map(t=>t.video ? <video key={t.src} src={t.src} controls aria-label={t.alt}/> : <img key={t.src} src={t.src} alt={t.alt}/>)}
+    </div></section>}
+  </>;
+}
+
+function Offers() {
+  return <section id="comprar" className="paper"><div className="wrap centered">
+    <h2>{c.oferta[0]}</h2><p>{c.oferta[1]}</p>
+    <div className="three packages">
+      {PRODUTO.opcoes.map(o=><article key={o.qtd}>
+        {o.selo && <strong className="seal">{o.selo}</strong>}
+        <div className="jars"><Grupo qtd={o.qtd} mini/></div>
+        <h3>{o.label}</h3><p>{30*o.qtd} dias</p>
+        {o.parcela && <strong className="amount">12x de R$ {o.parcela}</strong>}
+        {o.preco && <p>{o.parcela && "ou "}R$ {o.preco} à vista</p>}
+        {o.link && o.preco ? <a className="bw-action" href={o.link}>Quero {o.label}<ArrowRight/></a> :
+          <Link className="bw-action" to="/sac" aria-label={"Quero ser avisado sobre " + o.label}>Quero ser avisado<ArrowRight/></Link>}
+      </article>)}
+    </div>
+    Compra segura · Entrega pra todo o Brasil · 7 dias de garantia
+  </div></section>;
 }
 
 export function HomePage() {
-  useHead({
-    title: "Biowell | Bem Movere: cuidado articular para seguir em movimento",
-    description: "Biowell Bem Movere: oito ativos para ossos e articulações em duas cápsulas ao dia.",
-    path: "/",
-  });
-  const refHero = useRef<HTMLElement>(null);
-  const [visivel, setVisivel] = useState(false);
-  useEffect(() => {
-    const io = new IntersectionObserver(([e]) => setVisivel(!e.isIntersecting), { rootMargin: "-80px 0px 0px" });
-    if (refHero.current) io.observe(refHero.current);
-    return () => io.disconnect();
-  }, []);
-
-  return (
-    <>
-      <Header home visivel={visivel} />
-      <main>
-        <Hero refHero={refHero} />
-        <ProdutoAtivos
-          rotulo="Bem Movere · 60 cápsulas"
-          titulo={<>Ossos e articulações <span className="text-vivo">cuidados em uma só fórmula</span></>}
-          descricao="Colágeno tipo II, ácido hialurônico, curcumina e MSM, com magnésio e vitaminas C, D3 e K2. Duas cápsulas ao dia."
-        />
-        <div className="produto-divisor" aria-hidden="true" />
-        <div className="campo-claro">
-        <Beneficios />
-        <Compra />
+  useHead({title:"Biowell | Bem Movere: cuidado diário para seguir em movimento", description:c.inicio[2], path:"/"});
+  return <div className="bw">
+    <div className="strip">{assurance}</div>
+    <header><a href="#abertura"><img src={asset("/brand/logo.svg")} alt="Biowell"/></a><Action/></header>
+    <main>
+      <section id="abertura" className="duo wrap">
+        <div><div className="label">{c.inicio[0]}</div>
+          <h1>{c.inicio[1].split(". ")[0]}. <em>{c.inicio[1].split(". ")[1]}</em></h1>
+          <p>{c.inicio[2]}</p><Action/><p className="note">{c.inicio[3]}</p>
         </div>
-        <div className="campo-azul">
-          <Diferenciais />
-        </div>
-        <Faq />
-      </main>
-      <Footer />
-    </>
-  );
+        <figure><Photo name="brincar" alt="Avó e neto brincando com blocos no tapete da sala"/><img className="little" src={bottle} alt="Bem Movere"/></figure>
+      </section>
+      <section className="paper"><div className="wrap centered">
+        <h2>{c.cenas[0]}</h2>
+        <div className="three scenes">{actions.map((_,i)=><Scene key={i} i={i}/>)}</div>
+        <p>{c.cenas[7]}</p>
+      </div></section>
+      <section className="wrap duo">
+        <Photo name="varanda" alt="Mulher na varanda observando a família"/>
+        <div><h2>{c.rotina[0]}</h2>{c.rotina.slice(1,4).map(t=><p key={t}>{t}</p>)}<blockquote>{c.rotina[4]}</blockquote></div>
+      </section>
+      <section className="paper"><div className="wrap duo">
+        <div><h2>{c.mae[0]}</h2><p>{c.mae[1]}</p><p>{c.mae[2]}</p><Action/></div>
+        <Photo name="mae" alt="Mãe e filha caminhando de braço dado"/>
+      </div></section>
+      <section className="wrap centered"><h2>{c.motivos[0]}</h2>
+        <div className="moments">{reasons.map((name,i)=><figure key={name}><Photo name={name}/><figcaption>{c.motivos[i+1]}</figcaption></figure>)}</div>
+        <p>{c.motivos[6]}</p><Action/>
+      </section>
+      <section id="beneficios" className="paper"><div className="wrap centered">
+        <h2>{c.equipe[0]}</h2><p>{c.equipe[1]}</p><p>{c.equipe[2]}</p>
+        <div className="three team">{team.map((Icon,i)=><div key={i}><Icon size={54} strokeWidth={1.4}/>{c.equipe[i+3]}</div>)}</div>
+        <p>{c.equipe[6]}</p>
+      </div></section>
+      <section className="wrap duo"><div><h2>{c.comparacao[0]}</h2><p>{c.comparacao[1]}</p><p>{c.comparacao[2]}</p></div>
+        <div className="compare"><div>Só<br/>colágeno</div><img src={bottle} alt="Bem Movere"/><div>{team.map((Icon,i)=><Icon key={i} size={32}/>)}</div></div>
+      </section>
+      <section id="produto"><div className="wrap"><div className="label">{c.produto[0]}</div><h2>{c.produto[1]}</h2>
+        <p>{c.produto[2]}</p><p>{c.produto[3]}</p><Action/>
+      </div></section>
+      <section className="wrap centered"><h2>{c.ativos[0]}</h2>
+        <div className="inside">{["Articulações","Ossos","Músculos","E tem mais"].map((title,i)=><article key={title}>
+          <div className="crop"><Photo name="naturais"/></div><div><h3>{title}</h3>
+          <p>{c.ativos[i+1].split(/(colágeno tipo II não desnaturado|vitamina [CKD][23]?|magnésio|ácido hialurônico|curcumina|MSM)/g).map((v,j)=>j%2?<b key={j}>{v}</b>:v)}</p></div>
+        </article>)}</div>
+        <details><summary>Ver a tabela completa<Plus/></summary>
+          <table><caption>{PRODUTO.composicaoTitulo}</caption><tbody>{PRODUTO.composicao.map(a=><tr key={a.nome}><th scope="row">{a.nome}</th><td>{a.qtd}</td></tr>)}</tbody></table>
+        </details>
+      </section>
+      <section className="paper"><div className="wrap centered"><h2>{c.uso[0]}</h2>
+        <ol className="three steps">{["cafe","agua","flores"].map((name,i)=><li key={name}>
+          <figure><Photo name={name}/>{!i && <img className="little" src={bottle} alt="Bem Movere"/>}</figure>
+          <div><b>0{i+1}</b>{c.uso[i+1]}</div>
+        </li>)}</ol><p>{c.uso[4]}</p>
+      </div></section>
+      <section className="wrap"><div className="who">{[0,5].map(j=><div key={j}><h2>{c.publico[j]}</h2>
+        <ul>{c.publico.slice(j+1,j?8:5).map(t=><li key={t}>{j?<CircleAlert/>:<Check/>}{t}</li>)}</ul></div>)}</div>
+        <p className="caution">{c.publico[8]}</p>
+      </section>
+      <Stories/><Offers/>
+      <section className="wrap centered guarantee"><ShieldCheck size={56}/><h2>{c.garantia[0]}</h2><p>{c.garantia[1]}</p>
+        <Link to="/sac">Falar com o atendimento</Link>
+      </section>
+      <section className="paper" id="duvidas"><div className="wrap centered"><h2>Perguntas frequentes</h2>
+        {FAQ.map(([q,a])=><details key={q}><summary>{q}<Plus/></summary><p>{a}</p></details>)}
+      </div></section>
+      <section className="wrap duo"><Photo name="parque" alt="Avó e neto de mãos dadas no parque"/>
+        <div><h2>{c.final[0]}</h2><p>{c.final[1]}</p><Action/></div>
+      </section>
+    </main><Footer/><Bar/>
+  </div>;
 }
