@@ -8,14 +8,14 @@ import { PRODUTO } from "@/data/produtos";
 type Ativo = [LucideIcon, string, string, string];
 
 const ATIVOS: Ativo[] = [
-  [Layers, "Colágeno tipo II", "Não desnaturado. Auxilia na manutenção da função articular.", "1,6 mg"],
-  [Droplets, "Ácido hialurônico", "Componente natural do líquido das articulações.", "50 mg"],
-  [Activity, "MSM", "Fonte de enxofre orgânico.", "100 mg"],
-  [Leaf, "Curcumina", "Extraída dos rizomas da Curcuma longa.", "130 mg"],
-  [Bone, "Vitamina K2", "Auxilia na manutenção dos ossos.", "120 µg"],
-  [SunMedium, "Vitamina D3", "Auxilia na absorção de cálcio e fósforo.", "2.000 UI"],
-  [Atom, "Magnésio", "Auxilia no funcionamento muscular.", "63 mg"],
-  [Citrus, "Vitamina C", "Auxilia na formação do colágeno.", "100 mg"],
+  [Layers, "Colágeno tipo II", "Ajuda a manter a função das articulações ao dobrar e esticar os joelhos.", "1,6 mg"],
+  [Droplets, "Ácido hialurônico", "Faz parte do líquido que lubrifica as articulações a cada passo.", "50 mg"],
+  [Activity, "MSM", "Contém enxofre, presente nas proteínas que formam os músculos.", "100 mg"],
+  [Leaf, "Curcumina", "Pesquisas avaliam se ela traz mais conforto aos joelhos ao caminhar.", "130 mg"],
+  [Bone, "Vitamina K2", "Ajuda a manter os ossos que sustentam seu corpo quando você fica de pé.", "120 µg"],
+  [SunMedium, "Vitamina D3", "Ajuda o corpo a absorver o cálcio dos alimentos para formar os ossos.", "2.000 UI"],
+  [Atom, "Magnésio", "Ajuda os músculos a trabalhar quando você se levanta da cadeira.", "63 mg"],
+  [Citrus, "Vitamina C", "Ajuda a formar o colágeno presente nos tendões que ligam músculos e ossos.", "100 mg"],
 ];
 
 /** Apresentação do produto: texto, embalagem e carrossel de ativos (estrutura da Viva One / Duet). */
@@ -62,7 +62,7 @@ export function ProdutoAtivos({ rotulo, titulo, descricao }: { rotulo: string; t
                 <span className="medalha"><I className="size-5 stroke-[1.5]" aria-hidden /></span>
                 <p className="mt-3 font-serif text-2xl font-semibold leading-tight">{nome}</p>
                 <p className="foil mt-1 text-lg font-bold tracking-wide">{dose}</p>
-                <p className="mt-2 text-[15px] leading-relaxed text-suave">{texto}</p>
+                <p className="mt-2 text-balance text-[15px] leading-relaxed text-prof/80">{texto}</p>
               </li>
             ))}
           </ul>
