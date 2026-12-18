@@ -28,19 +28,16 @@ const cenas = [
     ),
   },
   {
-    titulo: "Na partida de tênis",
-    texto: "Dobrar o joelho e mudar de direção envolve as articulações. A vitamina C auxilia na formação do colágeno, presente nas cartilagens.",
+    titulo: "Ao brincar com as crianças",
+    texto: "Correr e se agachar na brincadeira mobilizam as articulações. A vitamina C auxilia na formação do colágeno, presente nas cartilagens.",
     arte: (
       <>
-        <g transform="rotate(36 90 46)">
-          <ellipse cx="90" cy="31" rx="21" ry="27" />
-          <ellipse cx="90" cy="31" rx="17" ry="23" />
-          <path opacity=".55" d="M75 20H105M73 27H107M73 34H107M75 41H105M79 48H101M80 13V49M87 9V53M94 9V53M101 14V48" />
-          <path d="M74 49L87 69H93L106 49M86 69H94V92H86ZM86 76L94 72M86 82L94 78M86 88L94 84" />
+        <g transform="rotate(24 109 36)" strokeLinejoin="round">
+          <path d="M109 6L134 26L109 65L84 26Z M109 6V65M84 26Q109 20 134 26" />
+          <path opacity=".5" d="M94 23L106 13M131 26L112 56" />
         </g>
-        <circle cx="124" cy="67" r="12" />
-        <path d="M112 67Q123 65 124 55M124 79Q125 69 136 67M101 80H150" />
-        <path opacity=".46" d="M30 59Q26 18 80 10M38 53Q39 26 67 19" />
+        <path d="M97 62C92 82 61 54 47 84M80 70L74 65L74 74ZM80 70L86 66L86 75ZM58 73L51 71L55 79ZM58 73L61 66L65 74Z" />
+        <path opacity=".55" d="M26 40H69Q76 40 76 34Q76 26 66 28C64 14 44 15 43 31Q32 29 32 40M37 47H56M125 68H154M132 74H146" />
       </>
     ),
   },
@@ -53,7 +50,7 @@ export function Beneficios() {
         <p className="eyebrow">Benefícios</p>
         <h2 id="t-ben" className="mt-3 text-balance">O que move <span className="text-vivo">o seu dia?</span></h2>
         <p className="mx-auto max-w-2xl text-balance text-lg leading-relaxed text-prof/85">
-          Do primeiro passo ao esporte que você ama, veja como os nutrientes do Bem Movere participam do cuidado com o seu corpo.
+          Veja como os nutrientes do Bem Movere participam do cuidado com o seu corpo nos movimentos do dia a dia.
         </p>
         <ul className="my-8 grid divide-y divide-vivo/25 md:grid-cols-3 md:divide-x md:divide-y-0">
           {cenas.map(({ titulo, texto, arte }) => (
