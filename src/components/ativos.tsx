@@ -11,7 +11,7 @@ const ATIVOS: Ativo[] = [
   [Layers, "Colágeno tipo II", "Ajuda a manter a função das articulações ao dobrar e esticar os joelhos.", "1,6 mg"],
   [Droplets, "Ácido hialurônico", "Faz parte do líquido que lubrifica as articulações a cada passo.", "50 mg"],
   [Activity, "MSM", "Contém enxofre, presente nas proteínas que formam os músculos.", "100 mg"],
-  [Leaf, "Curcumina", "Pesquisas avaliam se ela traz mais conforto aos joelhos ao caminhar.", "130 mg"],
+  [Leaf, "Curcumina", "Ativo da cúrcuma que compõe a fórmula de cuidado diário com as articulações.", "130 mg"],
   [Bone, "Vitamina K2", "Ajuda a manter os ossos que sustentam seu corpo quando você fica de pé.", "120 µg"],
   [SunMedium, "Vitamina D3", "Ajuda o corpo a absorver o cálcio dos alimentos para formar os ossos.", "2.000 UI"],
   [Atom, "Magnésio", "Ajuda os músculos a trabalhar quando você se levanta da cadeira.", "63 mg"],
