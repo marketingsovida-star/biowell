@@ -9,7 +9,7 @@ type Ativo = [LucideIcon, string, string, string];
 
 const ATIVOS: Ativo[] = [
   [Layers, "Colágeno tipo II", "Ajuda a manter a função das articulações ao dobrar e esticar os joelhos.", "1,6 mg"],
-  [Droplets, "Ácido hialurônico", "Faz parte do líquido que lubrifica as articulações a cada passo.", "50 mg"],
+  [Droplets, "Ácido hialurônico", "Faz parte do líquido que lubrifica as articulações e reduz o atrito a cada passo.", "50 mg"],
   [Activity, "MSM", "Contém enxofre, presente nas proteínas que formam os músculos.", "100 mg"],
   [Leaf, "Curcumina", "Ativo da cúrcuma que compõe a fórmula de cuidado diário com as articulações.", "130 mg"],
   [Bone, "Vitamina K2", "Ajuda a manter os ossos que sustentam seu corpo quando você fica de pé.", "120 µg"],
