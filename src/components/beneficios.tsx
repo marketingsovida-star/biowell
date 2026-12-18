@@ -1,20 +1,20 @@
 const cenas = [
   {
     titulo: "Na caminhada da manhã",
-    texto: "A cada passo, os músculos das pernas entram em ação. O magnésio e a vitamina D auxiliam no funcionamento muscular.",
+    texto: "O magnésio e a vitamina D ajudam os músculos a funcionar. São eles que dão impulso a cada passo.",
     arte: (
       <>
-        <circle cx="99" cy="32" r="13" />
-        <path d="M18 60Q61 31 100 55T164 58M82 49Q128 30 161 52" />
-        <path d="M22 72Q51 56 82 59C128 64 59 67 57 85M87 59C142 65 85 69 110 85M112 62Q141 62 158 74" />
-        <path d="M46 62V26M46 56C33 55 45 16 46 13C47 16 59 55 46 56ZM60 59V38M60 53C51 52 59 30 60 28C61 30 69 52 60 53Z" />
-        <path opacity=".45" d="M30 76L49 69M39 79L55 72M119 70L139 78M131 69L147 75M76 31a23 23 0 0 1 46 0" />
+        <circle cx="108" cy="27" r="12" />
+        <path opacity=".55" d="M89 27a19 19 0 0 1 38 0" />
+        <path d="M45 12C40 22 32 50 45 50S50 22 45 12ZM45 50V60M64 25C60 33 54 52 64 52S68 33 64 25ZM64 52V58" />
+        <path d="M19 61Q26 56 35 53M74 49Q90 49 107 56T161 60M101 54Q133 38 160 52" />
+        <path d="M23 71Q47 61 79 62C115 63 64 68 54 85M96 62C132 68 85 73 107 85M119 69Q142 70 155 77" />
       </>
     ),
   },
   {
     titulo: "Ao subir as escadas",
-    texto: "Quando você passa de um degrau ao outro, os ossos sustentam o peso do corpo. A vitamina K auxilia na manutenção dos ossos.",
+    texto: "A vitamina K ajuda a manter os ossos saudáveis. Eles sustentam o peso do corpo na subida, degrau por degrau.",
     arte: (
       <>
         <path d="M30 82H54V72H70V62H86V52H102V42H140M54 82H148M102 42V28a18 18 0 0 1 36 0V42" />
@@ -26,7 +26,7 @@ const cenas = [
   },
   {
     titulo: "Ao brincar com as crianças",
-    texto: "Correr e se agachar na brincadeira mobilizam as articulações. A vitamina C auxilia na formação do colágeno, presente nas cartilagens.",
+    texto: "A vitamina C ajuda a formar o colágeno da cartilagem. Nos joelhos, ela amortece o impacto ao correr e pular.",
     arte: (
       <>
         <g transform="rotate(24 109 36)" strokeLinejoin="round">
