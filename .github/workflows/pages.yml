@@ -23,7 +23,8 @@ jobs:
       - run: npx vite build --base=/
       - run: |
           cp dist/index.html dist/404.html
-          mkdir -p dist/movimento && cp dist/index.html dist/movimento/index.html
+          mkdir -p dist/movimento
+          echo '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/"><title>Biowell</title><a href="/">Ir para a Biowell</a></html>' > dist/movimento/index.html
           mkdir -p dist/sac && cp dist/index.html dist/sac/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

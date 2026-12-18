@@ -90,14 +90,14 @@ export function Faq() {
   );
 }
 
-export function Footer({ aviso = "Não exceder a recomendação diária de consumo indicada na embalagem. Este produto não é um medicamento." }: { aviso?: string }) {
+export function Footer() {
   const a = "underline underline-offset-2 hover:text-white";
   return (
     <footer className="campo-azul border-t border-ciano/30 text-white">
       <div className="mx-auto max-w-6xl px-5 pb-5 pt-6 sm:px-8 sm:pt-7">
         <div className="flex flex-col items-center text-center">
           <Link to="/" aria-label="Biowell, início"><img src={asset("/brand/logo-metalica.webp")} alt="Biowell" width={900} height={770} className="h-24 w-auto sm:h-28" /></Link>
-          <p className="mt-2 text-xs font-semibold uppercase leading-relaxed text-white/90">{aviso}</p>
+          <p className="mt-2 text-xs font-semibold uppercase leading-relaxed text-white/90">Não exceder a recomendação diária de consumo indicada na embalagem. Este produto não é um medicamento.</p>
           <p className="mt-2 text-xs leading-relaxed text-white/70">Comercializado por Sovida Ltda · CNPJ 03.002.672/0005-58 · Rua Caju, 22, Petrópolis, Porto Alegre/RS · <Link to="/sac" className="underline underline-offset-2 hover:text-ciano">Atendimento (SAC)</Link></p>
         </div>
         <div className="mt-5 flex flex-col items-center justify-between gap-2 border-t border-white/20 pt-4 text-center text-xs text-white/80 sm:flex-row">
