@@ -1,6 +1,3 @@
-import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
-
 const cenas = [
   {
     titulo: "Na caminhada da manhã",
@@ -52,7 +49,7 @@ export function Beneficios() {
         <p className="mx-auto max-w-2xl text-balance text-lg leading-relaxed text-prof/85">
           Veja como os nutrientes do Bem Movere participam do cuidado com o seu corpo nos movimentos do dia a dia.
         </p>
-        <ul className="my-8 grid divide-y divide-vivo/25 md:grid-cols-3 md:divide-x md:divide-y-0">
+        <ul className="mt-8 grid divide-y divide-vivo/25 md:grid-cols-3 md:divide-x md:divide-y-0">
           {cenas.map(({ titulo, texto, arte }) => (
             <li key={titulo} className="flex items-center gap-3 py-5 text-left max-[380px]:flex-col max-[380px]:text-center md:flex-col md:px-5 md:py-2 md:text-center lg:px-8">
               <svg viewBox="0 0 180 96" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"
@@ -66,7 +63,6 @@ export function Beneficios() {
             </li>
           ))}
         </ul>
-        <Link to="/#comprar" className="brilho cta mx-auto flex min-h-12 w-full max-w-md items-center justify-center gap-3 rounded-md px-6 py-3 text-lg font-semibold leading-tight">Escolher meu kit <ArrowRight aria-hidden="true" className="size-5 shrink-0" /></Link>
       </div>
     </section>
   );
